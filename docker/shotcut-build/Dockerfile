@@ -5,7 +5,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update -qq && \
     apt-get -yqq upgrade && \
     apt-get install -yqq git automake autoconf libmp3lame-dev libepoxy-dev \
-        libtool intltool nasm yasm ninja-build gfortran \
+        libtool intltool nasm yasm ninja-build gfortran python3-pip \
         libmp3lame-dev libsamplerate-dev libarchive-dev libpotrace-dev \
         libxml2-dev ladspa-sdk libjack-dev libsox-dev libsdl2-dev libgtk2.0-dev \
         libxslt1-dev libexif-dev libdv-dev libtheora-dev libwebp-dev libfftw3-dev \
@@ -28,6 +28,8 @@ RUN wget -qO- https://packages.lunarg.com/lunarg-signing-key-pub.asc | tee /etc/
     wget -qO /etc/apt/sources.list.d/lunarg-vulkan-jammy.list http://packages.lunarg.com/vulkan/lunarg-vulkan-jammy.list && \
     apt update && \
     apt install -y vulkan-sdk
+
+RUN pip3 install --no-cache-dir 'meson==1.12.1'
 
 WORKDIR /root/Qt
 RUN curl -kLO --no-progress-meter https://s3.amazonaws.com/misc.meltymedia/shotcut-build/qt-6.10.3-ubuntu22.04-x86_64.txz && \
